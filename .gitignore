@@ -19,10 +19,12 @@ $RECYCLE.BIN/
 *.pdf
 *.bbl
 *.blg
-testdoc.synctex.gz
+*.synctex.gz
 
 # ignore auto-generated auctex files
 auto/*
 *.bcf
 *.out
 *.run.xml
+
+goal/

@@ -2,39 +2,17 @@
 %!TEX encoding = UTF-8 Unicode
 \documentclass{icis}
 
-\usepackage{graphicx}
-\usepackage{xcolor}
-
-\title{ICIS 2022 Copenhagen Paper Title}
-\researchtype{\textcolor{red}{Indicate Submission Type:} Completed Research Paper, Short Paper, Practitioner Paper, Teaching Case, Panel, and PDW}
-\shorttitle{Short Title up to 8 word}
-\conference{Forty-Third International Conference on Information Systems, Copenhagen 2022}
-
 \usepackage[hidelinks]{hyperref}
 \addbibresource{references.bib}
 
-\usepackage{tabularx}  % To have the table fill out the page
+\title{ICIS 2022 Copenhagen Paper Title}
+\researchtype{Completed Research Paper}
+\shorttitle{Short Title up to 8 Words}
+\conference{Forty-Third International Conference on Information Systems, Copenhagen 2022}
 
 \begin{document}
 
 \maketitle
-
-% This is how you can force authors into the required template.
-% Note the extra line between rows of authors to provide appropriate spacing
-% The multicolumn at the bottom is only needed for odd numbers of authors
-\begin{table}[h!]
-  \centering
-  \LARGE
-  \begin{tabularx}{\textwidth}{@{}*2{>{\centering\arraybackslash}X}@{}}
-    \textbf{Ryan Schuetzler}        & \textbf{Test Author II} \\
-    Brigham Young University & University of Arizona   \\
-    ryan.schuetzler@byu.edu & test@arizona.edu \\
-    \\
-    \multicolumn{2}{c}{\textbf{Test Author III}} \\
-    \multicolumn{2}{c}{University of Awesome} \\
-    \multicolumn{2}{c}{everythingis@awesome.com} \\
-  \end{tabularx}
-\end{table}
 
 \begin{abstract}
   All information about the formatting requirements is contained in this document. Please
@@ -135,23 +113,9 @@ space. You can ensure the former by double clicking the figure, then go to
 Special,'' then select ``Picture.'' You can resize the figure to your desired size
 once it is pasted. Look at Figure~\ref{fig:test}.
 
-% Test image
-\vspace{-0.2cm}
-\begin{figure}[h]
-	\[
-	%	\hspace*{-0.4cm}
-	\begin{array}{|c|}
-	\hline \\ [-11pt]
-	\includegraphics[scale = 0.45]{testimage.png} \\ [-4pt]
-	\hline
-	\addstackgap[7pt]{{\usefont{T1}{ptm}{b}{n}Figure \ref{fig:test}.\hspace{0.09cm} Sample caption. Should be bold, centered, and below}}\\
-	\hline
-	\end{array}
-	\]
-	\captionsetup{labelformat=empty}
-	\caption{}\label{fig:test} % To remove "Figure number" and legend. 
-\end{figure}
-\vspace{-0.9cm}
+\begin{icisfigure}{fig:test}{Sample caption. Should be bold, centered, and below.}
+  \includegraphics[scale=0.45]{testimage.png}%
+\end{icisfigure}
 
 
 \subsection{Table Style}
@@ -163,27 +127,12 @@ Table~\ref{tab:lme-mean}.)
 
 This is what a test table might look like. 
 
-% \setlength{\LTleft}{-4pt}
-\bgroup
-\def\arraystretch{1.3}
-\footnotesize
-\vspace{0.8cm}
-\begin{table}[ht]
-	\centering
-	\begin{tabular}{|r|r|r|}
-        \hline
-					& Treatment 1 & Treatment 2 \\ \hline
-		Setting A 	& 125         & 95          \\ \hline
-		Setting B 	& 85          & 102         \\ \hline
-		Setting C 	& 98          & 85          \\ \hline 
-		\multicolumn{3}{|c|}{\normalsize{{\usefont{T1}{ptm}{b}{n}Table \ref{tab:lme-mean}. \hspace{0.09cm} A Very Nice Table}}} \rule{0pt}{3ex} \\ [4pt] \hline
-	\end{tabular}
-	\captionsetup{labelformat=empty}
-	\caption{}
-	\label{tab:lme-mean}
-\end{table}
-\egroup
-\vspace{-0.2cm}
+\begin{icistable}{tab:lme-mean}{A Very Nice Table}{|r|r|r|}
+                & Treatment 1 & Treatment 2 \\ \hline
+  Setting A     & 125         & 95          \\ \hline
+  Setting B     & 85          & 102         \\ \hline
+  Setting C     & 98          & 85          \\
+\end{icistable}
 
 \section{Language, Style, and Content}
 With regard to spelling and punctuation, you may use any dialect of English

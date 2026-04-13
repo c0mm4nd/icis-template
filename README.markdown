@@ -1,71 +1,134 @@
-# Description
-This repository provides a LaTeX template
-which meets the submission requirements for the International Conference on
-Information Systems (a paper has been accepted based on this updated template at ICIS 2019).
-Formatting requirements have been checked very strictly in 2019 (this will probably
-continue in 2020) and changes have been requested for papers that were submitted
-using the last versions of rschuetzler/latex-icis-template.
+# ICIS LaTeX Template
 
-Unfortunately, the current template breaks compatibility
-with the latex \\ref commands (you need to refer to "Figure 1" instead of
-"Figure~\\ref{label}" and update the numbers manually).
+![ICIS 2024](https://img.shields.io/badge/ICIS-2024%20Bangkok-blue)
+![ICIS 2025](https://img.shields.io/badge/ICIS-2025%20Nashville-blue)
+![ICIS 2026](https://img.shields.io/badge/ICIS-2026%20Lisbon-blue)
+![XeLaTeX](https://img.shields.io/badge/engine-XeLaTeX-green)
 
-
-## Notes
-
-There are two template files included here. The first (`icis.cls`) is a fully compliant
-template for submitting anonymous drafts for review. The second (`icisfinal.cls`) is final
-submission template, for which the author information and abstract are designed to be
-included in the file. Follow the example of `testdoc.tex` for how to include abstract,
-author, and keywords in the final submission. For the initial submission (for review),
-remove the author table and abstract block.
+A LaTeX class for ICIS (International Conference on Information Systems) paper submissions,
+supporting both blind review and camera-ready (final) formats from a single file.
 
 ## Requirements
-* Document MUST be compiled with XeLaTeX in order to support the Georgia font
-family
-* You must have the Georgia font installed on the compiling computer
-* You must have the Biber software installed (automatically done for MiKTeX)
 
-## Use
-Set `\documentclass{icis}` and put `icis.cls` and `biblatex.cfg` in the directory with
-your main LaTeX document. In order to fill the template, you need to set a few
-options in your TeX file. These are demonstrated in `testdoc.tex`.
+- **XeLaTeX** — required for Georgia font support
+- **Biber** — required for bibliography (bundled with TeX Live / MiKTeX)
+- **Georgia font** installed on the system
+  - macOS/Windows: pre-installed
+  - Ubuntu/Debian: `sudo apt-get install msttcorefonts`
 
-```latex
-\researchtype{}   % Indicate whether this is Completed Research or Research in Progress
-\shorttitle{}     % Give this document a short title (8 words or fewer)
-```
-In your preamble, use the following command to add your bibliography:
+## Usage
+
+### Blind review submission
 
 ```latex
+\documentclass{icis}
+
+\title{Your Paper Title}
+\shorttitle{Short Title Up To 8 Words}   % page header
+\researchtype{Completed Research Paper}  % shown below title
+\conference{Forty-Seventh International Conference on Information Systems, Lisbon, Portugal 2026}
+
 \addbibresource{references.bib}
+\begin{document}
+\maketitle
+...
+\printbibliography
+\end{document}
 ```
 
-and use `\printbibliography` at the end of your document to print the bibliography
+Authors and abstracts must NOT appear in the blind review file (ICIS policy).
+If `\begin{abstract}` is present, it is silently suppressed with a compile warning.
 
-## Ubuntu Specific Recommendations
+### Camera-ready (final) submission
 
-To use the Georgia font, you need to install the MS core fonts:
+```latex
+\documentclass[final]{icis}
 
-    sudo apt-get install msttcorefonts
+\title{Your Paper Title}
+\shorttitle{Short Title Up To 8 Words}
+\researchtype{Completed Research Paper}
+\conference{Forty-Sixth International Conference on Information Systems, Nashville, Tennessee, USA 2025}
 
-For some reason, XeLaTeX complains about a line in the cls file:
+\addauthor{Full Name}{Institution, Country}{email@example.com}
+\addauthor{Second Author}{Institution, Country}{email@example.com}
 
-    ! Package xkeyval Error: `TeX' undefined in families `Ligatures'.
+\addbibresource{references.bib}
+\begin{document}
+\maketitle
 
-I replaced:
+\begin{abstract}
+Your abstract text here (≤150 words).
+\emph{\textbf{Keywords:} keyword1, keyword2}
+\end{abstract}
+...
+\printbibliography
+\end{document}
+```
 
-    \setmainfont[Ligatures={Common,TeX}]{Georgia}
+Switching from submission to final only requires:
+1. Change `\documentclass{icis}` → `\documentclass[final]{icis}`
+2. Add `\addauthor{}{}{}`  for each author
+3. Update `\conference{}` if needed
+4. Add `\begin{abstract}...\end{abstract}`
 
-with
+## Compilation
 
-    \setmainfont{Georgia}
+```
+xelatex paper.tex
+biber paper
+xelatex paper.tex
+xelatex paper.tex   # third pass resolves biblatex labels
+```
 
-and it compiled without problems.
+## Figures and Tables
 
-=======
-Since I no longer use Natbib, you should now use biblatex commands for
-citations: `\parencite{}` for parentheticals, `\textcite{}` for text citations
-(e.g., "Byron et al. (1999) found..."). For the best level of adaptability to
-future citation requirements, use `\autocite{}` instead of `\parencite{}`. Use
-`\citeauthor` and `\citeyear` to cite only the author or year.
+Use standard LaTeX `\caption` and `\label` — `\ref{}` works normally:
+
+```latex
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figure.png}
+  \caption{Caption text here.}
+  \label{fig:example}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{...}
+    ...
+  \end{tabular}
+  \caption{Table caption.}
+  \label{tab:example}
+\end{table}
+```
+
+Caption style (bold, period separator) is applied automatically by the class.
+
+## Citations
+
+Use biblatex commands:
+
+| Command | Output |
+|---------|--------|
+| `\autocite{key}` | (Author, Year) |
+| `\parencite{key}` | (Author, Year) |
+| `\textcite{key}` | Author (Year) |
+| `\citeauthor{key}` | Author |
+| `\citeyear{key}` | Year |
+
+## Class options summary
+
+| Option | Effect |
+|--------|--------|
+| *(none)* | Blind review — no authors, abstract suppressed |
+| `final` | Camera-ready — authors and abstract shown |
+
+## Ubuntu font note
+
+If XeLaTeX complains about `Ligatures={Common,TeX}`, replace in your preamble:
+
+```latex
+\setmainfont[Ligatures={Common,TeX}]{Georgia}
+→
+\setmainfont{Georgia}
+```
