@@ -31,7 +31,7 @@
 \RequirePackage[margin=1in, headheight=14pt]{geometry}
 \RequirePackage{fancyhdr}
 \RequirePackage{stackengine}
-\RequirePackage{hanging}
+\RequirePackage[notcomma,notperiod,notquote,notquery,notexcl,notcolon,notscolon]{hanging}
 \RequirePackage{enumitem}
 \setlist{noitemsep, topsep=2pt, partopsep=0pt}
 \setlist[itemize,1]{label={●}, leftmargin=36pt, labelsep=12pt}
